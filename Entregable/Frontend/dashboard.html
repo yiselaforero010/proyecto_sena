@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Luxe Glow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav id="main-nav">
+                <!-- Nav content populated by auth.js -->
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="padding-top: 2rem;">
+        <h1>Bienvenido/a, <span id="username-display" style="color: var(--primary-color)">Usuario</span></h1>
+        <p>Rol: <span id="role-display">Usuario</span></p>
+        <br>
+
+        <div class="card">
+            <h3>Mis Pedidos</h3>
+            <p>Aún no hay pedidos.</p>
+        </div>
+
+        <!-- Admin Section -->
+        <div id="admin-section" class="hidden" style="margin-top: 2rem;">
+            <h2 style="color: var(--accent-color)">Panel de Administración</h2>
+            <br>
+            <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="card">
+                    <h3>Agregar Nuevo Producto</h3>
+                    <form id="add-product-form">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" id="p-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <input type="text" id="p-desc" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Precio</label>
+                            <input type="number" id="p-price" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoría</label>
+                            <input type="text" id="p-cat" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock</label>
+                            <input type="number" id="p-stock" required>
+                        </div>
+                        <button type="submit" class="btn">Agregar Producto</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Administrar Productos</h3>
+                    <div id="admin-product-list" style="margin-top: 1rem; max-height: 400px; overflow-y: auto;">
+                        <!-- Product list populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

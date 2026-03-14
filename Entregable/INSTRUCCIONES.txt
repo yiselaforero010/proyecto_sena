@@ -1,0 +1,48 @@
+# GUÍA DE INSTALACIÓN Y EJECUCIÓN - TIENDA DE MAQUILLAJE
+
+Este paquete contiene el código fuente completo de la tienda de maquillaje "Luxe Glow".
+
+## REQUISITOS PREVIOS
+1. Node.js instalado (https://nodejs.org/)
+2. MySQL Server instalado y ejecutándose.
+
+## PASO 1: BASE DE DATOS
+1. Abra su gestor de base de datos MySQL (MySQL Workbench, phpMyAdmin, o terminal).
+2. Cree una base de datos nueva llamada `markup_store` (o el nombre que prefiera).
+3. Importe el archivo SQL ubicado en `BaseDatos/database_export.sql`.
+   - Este archivo restaurará todas las tablas, productos y el usuario administrador.
+
+## PASO 2: CONFIGURACIÓN BACKEND
+1. Navegue a la carpeta `Backend`.
+2. Abra el archivo `.env` con un editor de texto.
+3. Verifique que la configuración coincida con su base de datos local:
+   - DB_HOST=localhost
+   - DB_USER=root (o su usuario de MySQL)
+   - DB_PASSWORD= (su contraseña de MySQL)
+   - DB_NAME=markup_store (o el nombre que usó)
+
+## PASO 3: INSTALACIÓN Y EJECUCIÓN
+1. Abra una terminal (consola) en la carpeta `Backend`.
+2. Ejecute el siguiente comando para instalar las dependencias necesarias:
+   
+   npm install
+
+3. Una vez instaladas, inicie el servidor con:
+
+   npm start
+
+4. Debería ver el mensaje: "MySQL Database connected successfully" y "Server running on port 3000".
+
+## PASO 4: USO
+1. Abra su navegador web.
+2. Vaya a: http://localhost:3000
+3. Para acceder al panel de administración:
+   - Ir a "Iniciar Sesión".
+   - Usuario: admin
+   - Contraseña: admin123
+
+## SOLUCIÓN DE PROBLEMAS
+- Si falla la conexión a la base de datos, verifique usuario y contraseña en el archivo `.env`.
+- Asegúrese de que el servicio de MySQL esté corriendo.
+
+NOTA: las apis estan alojadas en en backend en la carpeta llamada routes

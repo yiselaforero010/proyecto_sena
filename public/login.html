@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Luxe Glow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav id="main-nav">
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="auth-container">
+            <h2>Bienvenido de nuevo</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Nombre de usuario</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Iniciar Sesión</button>
+            </form>
+            <p style="margin-top: 1rem;">
+                ¿No tienes una cuenta? <a href="/register.html" style="color: var(--primary-color);">Regístrate</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            const result = await Auth.login(username, password);
+            if (result.success) {
+                window.location.href = '/dashboard.html';
+            } else {
+                alert('No se pudo iniciar sesión: ' + result.message);
+            }
+        });
+    </script>
+</body>
+
+</html>

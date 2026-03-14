@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Carrito - Luxe Glow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav id="main-nav">
+                <!-- Nav content populated by auth.js -->
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="padding-top: 2rem;">
+        <h2>Tu Carrito de Compras</h2>
+        <br>
+        <div id="cart-container">
+            <!-- Cart items populated by JS -->
+        </div>
+        <div style="margin-top: 2rem; text-align: right;">
+            <h3>Total: $<span id="cart-total">0.00</span></h3>
+            <br>
+            <button class="btn" id="checkout-btn">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartContainer = document.getElementById('cart-container');
+            const cartTotal = document.getElementById('cart-total');
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            function renderCart() {
+                if (cart.length === 0) {
+                    cartContainer.innerHTML = '<p>Tu carrito está vacío.</p>';
+                    cartTotal.textContent = '0.00';
+                    return;
+                }
+
+                cartContainer.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div>
+                            <h3>${item.Name}</h3>
+                            <p>${item.Description}</p>
+                            <p>Precio: $${item.Price}</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span>Cant: ${item.quantity}</span>
+                            <button class="btn-secondary" onclick="removeFromCart(${item.Id})" style="padding: 5px 10px;">Eliminar</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                const total = cart.reduce((sum, item) => sum + (item.Price * item.quantity), 0);
+                cartTotal.textContent = total.toFixed(2);
+            }
+
+            window.removeFromCart = (productId) => {
+                cart = cart.filter(item => item.Id !== productId);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCart();
+            };
+
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                if (cart.length === 0) return alert('Cart is empty!');
+                alert('Checkout functionality coming soon!');
+            });
+
+            renderCart();
+        });
+    </script>
+</body>
+
+</html>
